@@ -1,0 +1,8 @@
+name,account,department,fit_score,engagement_score,sales_accepted,sales_conversation,budget,authority,need,timeline,value,close_date,crm_stage
+Ana,Northwind Example,marketing,80,50,yes,yes,yes,yes,yes,yes,12000,2026-12-15,opportunity
+Ben,Northwind Example,sales,75,40,,,,,,,,,mql
+Chloe,Contoso Example,operations,90,10,,,,,,,,,
+Dev,Contoso Example,operations,85,45,yes,yes,yes,no,yes,yes,,,sql
+Eli,Fabrikam Example,engineering,40,60,,,,,,,,,mql
+Fay,Fabrikam Example,engineering,70,35,yes,,,,,,,,
+Gus,Initech Example,finance,65,5,,,,,,,,,opportunity
