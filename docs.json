@@ -1,0 +1,10 @@
+{
+  "name": "funnel-stage-classifier",
+  "description": "Python CLI that labels leads as lead, MQL, SAL, SQL or opportunity from your own thresholds, BANT/MEDDIC/custom checklist and opportunity timing. No dependencies.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}

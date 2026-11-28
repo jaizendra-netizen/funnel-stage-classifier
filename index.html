@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>funnel-stage-classifier | OneGTMLab</title>
+<meta name="description" content="Python CLI that labels leads as lead, MQL, SAL, SQL or opportunity from your own thresholds, BANT/MEDDIC/custom checklist and opportunity timing. No dependencies.">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">funnel-stage-classifier</h1>
+<p dir="auto">A small Python CLI that labels each row of a lead CSV as <strong>lead, MQL, SAL, SQL or opportunity</strong>, using the plain-language<br>
+definitions from the post <a href="https://www.onegtmlab.dev/blog/mql-vs-sql-vs-opportunity-what-do-these-terms-actually-mean">MQL vs SQL vs Opportunity: What Do These Terms Actually Mean?</a>.<br>
+Standard library only, Python 3.8+.</p>
+<p dir="auto">The post's point is that these three terms are <strong>thresholds, not categories</strong>, and that every company draws the lines in a<br>
+different place. So this tool has no built-in numbers. You choose the thresholds, the qualification checklist and when an<br>
+opportunity gets created, and the tool applies them the same way to every row and tells you why each row landed where it did.</p>
+<h2 dir="auto">Definitions it applies</h2>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Rule in this tool</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lead</td>
+<td>below the MQL line, reason given (<code class="notranslate">fit 40 below 70</code>)</td>
+</tr>
+<tr>
+<td>MQL</td>
+<td><code class="notranslate">fit_score &gt;= --fit-min</code> and <code class="notranslate">engagement_score &gt;= --engagement-min</code></td>
+</tr>
+<tr>
+<td>SAL (optional, <code class="notranslate">--sal</code>)</td>
+<td><code class="notranslate">sales_accepted</code> is yes; accepting is not qualifying</td>
+</tr>
+<tr>
+<td>SQL</td>
+<td>a sales conversation happened and every criterion of the chosen checklist is yes</td>
+</tr>
+<tr>
+<td>opportunity</td>
+<td>conversation held, <code class="notranslate">need</code> is yes, <code class="notranslate">value</code> and <code class="notranslate">close_date</code> filled (and <code class="notranslate">budget</code> yes with <code class="notranslate">--opportunity-after budget</code>)</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Checklists: <code class="notranslate">--framework bant</code> (budget, authority, need, timeline), <code class="notranslate">--framework meddic</code> (metrics, economic_buyer,<br>
+decision_criteria, decision_process, identified_pain, champion) or your own yes/no columns with <code class="notranslate">--criteria pain,owner</code>.<br>
+A lead that clears BANT may not clear MEDDIC, which is why conversion rates calculated on different checklists are not<br>
+comparable. <code class="notranslate">--opportunity-after discovery|budget</code> mirrors the two timings the post describes: some teams create the<br>
+opportunity after a first discovery call, others wait for confirmed budget.</p>
+<h2 dir="auto">Use</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">python3 funnel_stage.py examples/leads.csv --fit-min 70 --engagement-min 30 --sal -o classified.csv</pre></div>
+<pre class="notranslate"><code class="notranslate">rows 7: lead 3, mql 1, sal 2, sql 0, opportunity 1
+handoff: sales accepted 3 of 4 sent as MQL or beyond
+account Northwind Example: engaged from 2 departments (marketing, sales)
+flag: Gus marked opportunity without identified need, value, close date
+</code></pre>
+<p dir="auto">(<code class="notranslate">70</code> and <code class="notranslate">30</code> are example values for the sample file; the thresholds are yours.)</p>
+<p dir="auto"><code class="notranslate">classified.csv</code> is the input plus <code class="notranslate">stage</code>, <code class="notranslate">stage_reason</code> and <code class="notranslate">crm_mismatch</code> (set when a <code class="notranslate">crm_stage</code> column disagrees).</p>
+<p dir="auto">The summary follows the post's four suggestions:</p>
+<ol dir="auto">
+<li><strong>Definitions side by side</strong>: <code class="notranslate">--definitions</code> prints them, and <code class="notranslate">stage_reason</code> shows which rule fired.</li>
+<li><strong>Measure the handoff, not the volume</strong>: "sales accepted 3 of 4" shows the numerator and the denominator.</li>
+<li><strong>Score the account, not just the contact</strong>: accounts with engaged people from two or more departments are listed.</li>
+<li><strong>Behaviour that costs the buyer something</strong> is something you encode in <code class="notranslate">engagement_score</code>; the tool only applies the threshold.</li>
+</ol>
+<p dir="auto">Rows the CRM calls an opportunity without an identified need, a value or a close date are flagged.<br>
+Use <code class="notranslate">--map fit_score=Fit --map engagement_score=Eng</code> to map your own CSV headers.</p>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">python3 -m unittest discover -s <span class="pl-c1">test</span> -v</pre></div>
+<p dir="auto">MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/funnel-stage-classifier">github.com/jaizendra-netizen/funnel-stage-classifier</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>
