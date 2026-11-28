@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "funnel-stage-classifier"
+version = "1.0.0"
+description = "Label lead CSV rows as lead, MQL, SAL, SQL or opportunity from your own thresholds, with the reason for each row."
+readme = "README.md"
+authors = [{ name = "Jainendra Ojha" }]
+requires-python = ">=3.8"
+license = {text = "MIT"}
+
+[project.scripts]
+funnel-stage = "funnel_stage:main"
+
+[project.urls]
+Homepage = "https://www.onegtmlab.dev/blog/mql-vs-sql-vs-opportunity-what-do-these-terms-actually-mean"
+Source = "https://github.com/jaizendra-netizen/funnel-stage-classifier"
+
+[tool.setuptools]
+py-modules = ["funnel_stage"]
